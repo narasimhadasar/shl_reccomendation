@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SHL Assessment Recommender</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background-color: #fafafa;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-right: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .card {
+      background-color: white;
+      border: 1px solid #ddd;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem 0;
+    }
+
+    .card p {
+      margin: 0.3rem 0;
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>SHL Assessment Recommender</h1>
+  <input type="text" id="query" placeholder="e.g. Software Engineer role" />
+  <button onclick="getRecommendations()">Recommend</button>
+
+  <div id="results"></div>
+
+  <script>
+    async function getRecommendations() {
+      const query = document.getElementById("query").value;
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.innerHTML = ""; // Clear old results
+
+      try {
+        const res = await fetch("/recommend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query })
+        });
+
+        const data = await res.json();
+        const recommendations = data.recommended_assessments;
+
+        if (!Array.isArray(recommendations) || recommendations.length === 0) {
+          resultsDiv.innerHTML = "<p>No recommendations found.</p>";
+          return;
+        }
+
+        recommendations.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <h3>${item.name ?? "Unnamed Assessment"}</h3>
+            <p><a href="${item.url}" target="_blank"><strong>View Assessment</strong></a></p>
+            <p><strong>Remote:</strong> ${item.remote_support ?? "N/A"}</p>
+            <p><strong>Adaptive:</strong> ${item.adaptive_support ?? "N/A"}</p>
+            <p><strong>Test Type:</strong> ${item.test_type.join(", ")}</p>
+          `;
+          resultsDiv.appendChild(card);
+        });
+      } catch (err) {
+        console.error("Error fetching recommendations:", err);
+        resultsDiv.innerHTML = "<p>Something went wrong while fetching recommendations.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
