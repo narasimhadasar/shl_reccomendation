@@ -1,15 +1,4 @@
-# SHL Assessment Recommendation System 🔍🧠
-
-This project is a semantic search-based recommendation system for SHL assessments. It uses sentence embeddings and cosine similarity to recommend the most relevant assessments based on a user's query or job description.
-
-## 🚀 Demo
-
-- 🔗 **Live App**: [https://shl-reccomendation.onrender.com](https://shl-reccomendation.onrender.com)
-- 📦 **API Endpoint**: `POST https://shl-reccomendation.onrender.com/recommend`
-- 💻 **GitHub Repo**: [https://github.com/ManiKanta96766/shl_reccomendation](https://github.com/ManiKanta96766/shl_reccomendation)
-
----
-
+# Assessment Recommendation System 🔍🧠
 ## 🧠 How it works
 
 1. **Product Catalog**: Contains test names, URLs, and metadata stored in a JSON file.
